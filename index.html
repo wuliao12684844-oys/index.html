@@ -107,15 +107,18 @@
 <!-- 免责声明弹窗 -->
 <div class="modal-overlay" id="disclaimerModal">
     <div class="modal-box">
-        <div class="modal-title">⚠️ 免责声明</div>
-        <div class="modal-text">
-            这是一个模拟学校分班的网站，不一定准确，仅供参考。<br><br>
-            <strong>最终解释权归校方所有。</strong>
-        </div>
+        <div class="modal-title">⚠️ 系统免责声明</div>
+<div class="modal-text">
+    欢迎使用本分班模拟系统。在查看结果前，请注意以下事项：<br><br>
+    1. <strong>数据设定：</strong>本系统基于模拟环境运行，设定为 <strong>每个班级 40 人</strong>，总人数及排名区间按标准年级设定。<br>
+    2. <strong>算法说明：</strong>结果通过“顺序法（Z）”或“蛇形法（S）”自动计算得出，<strong>不代表任何官方实际分班结果</strong>。<br>
+    3. <strong>仅供参考：</strong>本系统仅供学习、娱乐和路径模拟参考，请勿作为正式依据。<br>
+    4. <strong>最终解释权：</strong>最终真实的班级分配，<strong>请务必以校方官方发布的正式名单为准</strong>，本系统及开发者不承担任何相关责任。
+</div>
         <label class="modal-checkbox">
             <input type="checkbox" id="agreeCheckbox"> 我已知晓
         </label>
-        <div class="modal-timer" id="modalTimer">5 秒后自动进入...</div>
+        <div class="modal-timer" id="modalTimer">10 秒后自动进入...</div>
     </div>
 </div>
 
@@ -231,7 +234,7 @@
         const modal = document.getElementById('disclaimerModal');
         const checkbox = document.getElementById('agreeCheckbox');
         const timerText = document.getElementById('modalTimer');
-        let timeLeft = 5;
+        let timeLeft = 10;
 
         checkbox.addEventListener('change', (e) => {
             if (e.target.checked) closeModal();
