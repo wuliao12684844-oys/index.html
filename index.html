@@ -61,13 +61,7 @@
         }
 
         /* ============================================================
-           ④ 【原创作者 · 顶部固定横幅】—— 柔和浅色渐变版
-           特点：
-             - position: fixed 固定在视口顶部，滚动时永远可见
-             - 浅粉/浅杏/浅金柔和渐变背景 + 背景位移动画
-             - 字号用 clamp() 自适应，手机/电脑上都够大
-             - 深色文字 + 柔和边框，护眼且清晰
-             - user-select: all 方便用户一键复制邮箱
+           ④ 【原创作者 · 顶部固定横幅】—— 代码 2 原版高对比配色
            ============================================================ */
         .author-banner {
             position: fixed;                 /* 固定定位，滚动不消失 */
@@ -78,25 +72,24 @@
             padding: 10px 8px;               /* 上下内边距，让横幅更饱满 */
             text-align: center;              /* 文字水平居中 */
             font-size: clamp(13px, 4vw, 20px); /* 字号自适应：最小13px，最大20px */
-            font-weight: 800;                /* 粗字重 */
+            font-weight: 900;                /* 最粗字重 */
             letter-spacing: 1px;             /* 字间距，提升辨识度 */
-            color: #7f1d1d;                  /* 深红棕文字，对比柔和不刺眼 */
-            background: linear-gradient(90deg, #fecaca, #fed7aa, #fef08a, #fed7aa, #fecaca);
+            color: #ffffff;                  /* 纯白文字 */
+            background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626, #f59e0b, #dc2626);
             background-size: 200% 100%;      /* 背景宽度 2 倍，便于做流动动画 */
-            animation: authorFlow 5s linear infinite; /* 背景色缓慢流动 */
-            border-bottom: 2px solid #fca5a5;/* 柔和边框分割线 */
-            box-shadow: 0 3px 10px rgba(15,23,42,.08);/* 轻柔投影 */
+            animation: authorFlow 4s linear infinite; /* 背景色缓慢流动 */
+            border-bottom: 4px solid #000000;/* 黑色粗描边，形成强烈分割线 */
+            text-shadow: 0 2px 4px rgba(0,0,0,.6); /* 文字阴影，提升对比度 */
+            box-shadow: 0 4px 14px rgba(0,0,0,.35);/* 下方投影，制造悬浮感 */
             user-select: all;                /* 双击可全选，方便复制邮箱 */
         }
-        /* 关键帧：让渐变色背景横向流动 */
         @keyframes authorFlow {
             0%   { background-position: 0% 50%; }
             100% { background-position: 200% 50%; }
         }
 
         /* ============================================================
-           ⑤ 【原创作者 · 页面内大卡片】—— 柔和浅色渐变版
-           与顶部横幅形成"双保险"，背景色淡雅不刺眼。
+           ⑤ 【原创作者 · 页面内大卡片】—— 代码 2 原版高对比配色
            ============================================================ */
         .author-card {
             width: 100%;
@@ -105,60 +98,57 @@
             padding: 18px 16px;              /* 内边距，让卡片更厚实 */
             border-radius: 12px;             /* 圆角，与其它卡片统一 */
             text-align: center;              /* 文字居中 */
-            background: linear-gradient(135deg, #fee2e2, #ffedd5); /* 浅红到浅橙柔和渐变 */
-            color: #7c2d12;                  /* 深暖棕文字 */
-            border: 2px solid #fdba74;       /* 柔和暖橙边框 */
-            box-shadow: 0 4px 12px rgba(15,23,42,.06); /* 轻柔阴影 */
-            font-weight: 800;                /* 粗字重 */
+            background: linear-gradient(135deg, #dc2626, #f97316); /* 红橙渐变 */
+            color: #ffffff;                  /* 白色文字 */
+            border: 4px solid #000000;       /* 黑色粗边框 */
+            box-shadow: 0 8px 20px rgba(220,38,38,.35); /* 红色光晕投影 */
+            font-weight: 900;                /* 最粗字重 */
             font-size: clamp(14px, 4vw, 20px); /* 自适应字号 */
             letter-spacing: 1px;             /* 字间距 */
         }
-        /* 卡片内的邮箱地址：单独放大，进一步突出 */
         .author-card .author-mail {
             display: block;                  /* 独占一行 */
             margin-top: 6px;                 /* 与上一行文字拉开距离 */
             font-size: clamp(15px, 4.6vw, 24px); /* 比标题更大 */
-            color: #9a3412;                  /* 稍深的暖棕 */
             word-break: break-all;           /* 超长邮箱在窄屏可断行，不溢出 */
+            text-shadow: 0 2px 6px rgba(0,0,0,.5); /* 文字阴影增强可读性 */
         }
 
         /* ============================================================
            ⑥ 弹窗通用样式（免责声明弹窗 / 算法说明弹窗共用）
-           .modal-overlay : 全屏半透明遮罩 + 毛玻璃背景
-           .modal-box     : 居中的白色（深色模式为深灰）弹窗盒子
            ============================================================ */
         .modal-overlay {
-            position: fixed;                 /* 固定覆盖整个视口 */
+            position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);  /* 半透明黑色遮罩 */
-            backdrop-filter: blur(2px);      /* 背景模糊，聚焦弹窗 */
-            display: flex;                   /* 用 flex 实现垂直水平居中 */
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
             justify-content: center;
             align-items: center;
-            z-index: 9999;                   /* 高于顶部作者横幅(9990) */
-            transition: opacity 0.3s ease;   /* 关闭时有淡出动画 */
+            z-index: 9999;
+            transition: opacity 0.3s ease;
         }
         .modal-box {
-            background: var(--card);         /* 跟随主题的卡片背景 */
-            padding: 24px;                   /* 内边距 */
-            border-radius: 12px;             /* 圆角 */
-            width: 90%;                      /* 手机端占 90% 宽 */
-            max-width: 400px;                /* 电脑端最宽 400px */
-            text-align: center;              /* 内容居中 */
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* 立体阴影 */
-            border: 1px solid var(--border); /* 细边框 */
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 1px solid var(--border);
             transform: translateY(0);
-            transition: transform 0.3s ease; /* 出现时的位移动画过渡 */
-            position: relative;              /* 供内部关闭按钮绝对定位 */
+            transition: transform 0.3s ease;
+            position: relative;
         }
-        .modal-title {                       /* 弹窗标题（红色警示） */
+        .modal-title {
             font-size: 1.2rem;
             font-weight: 700;
             color: #dc2626;
             margin-bottom: 12px;
         }
-        .modal-text {                        /* 弹窗正文（左对齐更好读） */
+        .modal-text {
             font-size: 0.95rem;
             line-height: 1.6;
             color: var(--text);
@@ -170,11 +160,11 @@
            ⑦ 免责声明弹窗专用：勾选框 + 倒计时文字
            ============================================================ */
         .modal-checkbox {
-            display: flex;                   /* 让勾选框和文字横向对齐 */
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;                        /* 勾选框与文字间距 */
-            cursor: pointer;                 /* 鼠标变手型，提示可点 */
+            gap: 8px;
+            cursor: pointer;
             font-weight: 600;
             font-size: 0.95rem;
             color: var(--primary);
@@ -184,9 +174,9 @@
             border: 1px solid var(--border);
             transition: 0.2s;
         }
-        .modal-checkbox:hover { border-color: var(--primary); } /* 悬停高亮边框 */
-        .modal-checkbox input { width: 18px; height: 18px; cursor: pointer; } /* 放大勾选框 */
-        .modal-timer {                       /* 倒计时提示文字 */
+        .modal-checkbox:hover { border-color: var(--primary); }
+        .modal-checkbox input { width: 18px; height: 18px; cursor: pointer; }
+        .modal-timer {
             margin-top: 12px;
             font-size: 0.8rem;
             color: #64748b;
@@ -196,9 +186,9 @@
            ⑧ 算法说明弹窗专用：右上角关闭按钮 + 内容区
            ============================================================ */
         .close-x {
-            position: absolute;              /* 绝对定位到弹窗右上角 */
+            position: absolute;
             top: 12px; right: 16px;
-            background: none;                /* 去掉默认按钮背景 */
+            background: none;
             border: none;
             font-size: 1.2rem;
             color: #64748b;
@@ -206,14 +196,14 @@
             transition: 0.2s;
             padding: 0;
         }
-        .close-x:hover { color: #dc2626; transform: scale(1.1); } /* 悬停变红并放大 */
-        .algo-title {                        /* 算法弹窗标题 */
+        .close-x:hover { color: #dc2626; transform: scale(1.1); }
+        .algo-title {
             font-size: 1.15rem;
             color: var(--primary);
             font-weight: 700;
             margin-bottom: 15px;
         }
-        .algo-content {                      /* 算法弹窗正文盒子 */
+        .algo-content {
             font-size: 0.95rem;
             line-height: 1.6;
             color: var(--text);
@@ -227,28 +217,24 @@
 
         /* ============================================================
            ⑨ 隐藏的管理入口小圆点
-           放在顶部横幅下方，透明度低，不干扰界面；
-           悬停时高亮为蓝色，提示"可点击"。
            ============================================================ */
         .secret-dot {
             position: fixed;
-            top: 82px;                       /* 位于作者横幅下方，避免被遮挡 */
+            top: 82px;
             left: 6px;
             width: 12px;
             height: 12px;
-            border-radius: 50%;              /* 圆形 */
+            border-radius: 50%;
             background: #cbd5e1;
-            opacity: 0.45;                   /* 半透明，低调 */
+            opacity: 0.45;
             cursor: pointer;
-            z-index: 9991;                   /* 略高于横幅，保证可点击 */
+            z-index: 9991;
             transition: 0.2s;
         }
-        .secret-dot:hover { opacity: 1; background: var(--primary); } /* 悬停变清晰+变蓝 */
+        .secret-dot:hover { opacity: 1; background: var(--primary); }
 
         /* ============================================================
            ⑩ 主容器与卡片
-           .container : 限制最大宽度 600px，居中显示
-           .card      : 白色圆角卡片，承载各功能区块
            ============================================================ */
         .container { width: 100%; max-width: 600px; margin-top: 8px; }
         .card {
@@ -260,21 +246,21 @@
             border: 1px solid var(--border);
             transition: background 0.3s, border-color 0.3s;
         }
-        h2 {                                 /* 卡片标题行 */
+        h2 {
             margin-top: 0;
             font-size: 1.25rem;
-            display: flex;                   /* 左右分布：左标题右按钮 */
+            display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .form-group { margin-bottom: 14px; } /* 每个表单控件的外边距 */
-        label {                              /* 表单标签 */
+        .form-group { margin-bottom: 14px; }
+        label {
             display: block;
             font-size: 0.9rem;
             font-weight: 600;
             margin-bottom: 6px;
         }
-        input, select {                      /* 输入框与下拉框统一样式 */
+        input, select {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--border);
@@ -285,17 +271,16 @@
             color: var(--text);
             transition: background 0.3s, border-color 0.3s;
         }
-        input:focus, select:focus { border-color: var(--primary); } /* 聚焦时蓝色边框 */
-        select:invalid { color: #94a3b8; }   /* 未选择时显示灰色占位文字 */
-        option { color: var(--text); }       /* 下拉选项跟随主题色 */
+        input:focus, select:focus { border-color: var(--primary); }
+        select:invalid { color: #94a3b8; }
+        option { color: var(--text); }
 
         /* ============================================================
-           ⑪ 算法选择按钮组（Z / S 两个胶囊按钮）
-           .radio-btn.active 为当前选中态（蓝底白字）
+           ⑪ 算法选择按钮组
            ============================================================ */
         .radio-group { display: flex; gap: 12px; }
         .radio-btn {
-            flex: 1;                         /* 两个按钮平分宽度 */
+            flex: 1;
             text-align: center;
             padding: 10px;
             border: 1px solid var(--border);
@@ -306,9 +291,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px;                        /* 文字与ℹ️图标的间距 */
+            gap: 6px;
         }
-        .radio-btn.active {                  /* 选中状态 */
+        .radio-btn.active {
             background: var(--primary);
             color: white;
             border-color: var(--primary);
@@ -323,13 +308,10 @@
             transition: 0.2s;
             font-size: 1.1rem;
         }
-        .info-icon:hover { opacity: 1; transform: scale(1.2); } /* 悬停放大 */
+        .info-icon:hover { opacity: 1; transform: scale(1.2); }
 
         /* ============================================================
            ⑬ 按钮样式
-           .btn-primary : 主按钮（提交/解锁），蓝色实心
-           .btn-outline : 次要按钮（描边款）
-           .active-ctrl : 动画控制按钮的激活态
            ============================================================ */
         button.btn-primary {
             width: 100%;
@@ -344,7 +326,7 @@
             margin-top: 6px;
         }
         button.btn-primary:hover { background: var(--primary-hover); }
-        button.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; } /* 禁用态置灰 */
+        button.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
         button.btn-outline {
             background: var(--card);
             border: 1px solid var(--border);
@@ -359,7 +341,7 @@
         button.btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
         button.btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
         button.btn-outline.active-ctrl { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-        #themeToggle {                       /* 主题切换圆形按钮 */
+        #themeToggle {
             padding: 0;
             width: 32px;
             height: 32px;
@@ -367,13 +349,11 @@
             align-items: center;
             justify-content: center;
             font-size: 1.1rem;
-            border-radius: 50%;              /* 正圆 */
+            border-radius: 50%;
         }
 
         /* ============================================================
            ⑭ 结果显示区
-           .result-box    : 浅蓝底的结果面板，默认隐藏（display:none）
-           .result-class  : 超大字号的目标班级，视觉焦点
            ============================================================ */
         .result-box {
             margin-top: 16px;
@@ -382,13 +362,13 @@
             border: 1px solid #bfdbfe;
             border-radius: 8px;
             text-align: center;
-            display: none;                   /* 默认不显示，计算成功后由 JS 打开 */
+            display: none;
             transition: background 0.3s, border-color 0.3s;
         }
         [data-theme="dark"] .result-box { background: #1e3a8a; border-color: #1e40af; }
         #resultDetail { font-size: 0.9rem; color: #475569; }
         [data-theme="dark"] #resultDetail { color: #cbd5e1; }
-        .result-class {                      /* 最终分到的班级名，2rem 超大字号 */
+        .result-class {
             font-size: 2rem;
             font-weight: 800;
             color: var(--primary);
@@ -397,8 +377,6 @@
 
         /* ============================================================
            ⑮ 云端同步失败提示框
-           同步失败时不显示结果，只显示红色错误框 + 重试按钮，
-           保证"结果一定已经存到云端"才展示。
            ============================================================ */
         .sync-error-box {
             margin-top: 16px;
@@ -407,14 +385,14 @@
             border: 1px solid #fecaca;
             border-radius: 8px;
             text-align: center;
-            display: none;                   /* 默认隐藏 */
+            display: none;
             color: #991b1b;
         }
         [data-theme="dark"] .sync-error-box { background: #451a1a; border-color: #7f1d1d; color: #fca5a5; }
         .sync-error-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
         .sync-error-desc { font-size: 0.85rem; color: #b91c1c; margin-bottom: 12px; }
         [data-theme="dark"] .sync-error-desc { color: #f87171; }
-        .btn-retry {                         /* 重试按钮（红色） */
+        .btn-retry {
             background: #dc2626;
             color: #ffffff;
             border: none;
@@ -428,16 +406,12 @@
         .btn-retry:disabled { background: #fca5a5; cursor: not-allowed; }
 
         /* ============================================================
-           ⑯ 分班路径动画面板
-           .anim-cell 三种状态：
-             .visited : 已走过的格子（灰底）
-             .active  : 当前落点（蓝底 + 放大）
-             .final   : 最终结果格（主色底 + 白字 + 最大放大）
+           ⑯ 分班路径动画面板（增强当前格子高亮辨识度）
            ============================================================ */
         .anim-panel {
             margin-top: 14px;
             padding-top: 14px;
-            border-top: 1px dashed #bfdbfe;  /* 虚线分隔 */
+            border-top: 1px dashed #bfdbfe;
             text-align: left;
         }
         [data-theme="dark"] .anim-panel { border-top-color: #334155; }
@@ -450,27 +424,27 @@
             color: #334155;
             margin-bottom: 10px;
             font-weight: 600;
-            flex-wrap: wrap;                 /* 窄屏自动换行 */
+            flex-wrap: wrap;
         }
         [data-theme="dark"] .anim-header { color: #cbd5e1; }
-        .anim-controls {                     /* 动画控制按钮行 */
+        .anim-controls {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
             align-items: center;
             margin-bottom: 10px;
         }
-        .speed-group {                       /* 速度选择器 */
+        .speed-group {
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            margin-left: auto;               /* 推到最右侧 */
+            margin-left: auto;
             font-size: 0.8rem;
             color: #475569;
         }
         [data-theme="dark"] .speed-group { color: #cbd5e1; }
         .speed-select {
-            width: auto;                     /* 覆盖 input 的 100% 宽度 */
+            width: auto;
             padding: 5px 8px;
             font-size: 0.82rem;
             border-radius: 6px;
@@ -480,23 +454,36 @@
             transition: background 0.3s, color 0.3s, border-color 0.3s;
         }
         .anim-grid { display: grid; gap: 8px; margin-bottom: 10px; }
-        .anim-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } /* 3 个班一行 */
-        .anim-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } /* 4 个班一行 */
-        .anim-cell {                         /* 单个班级格子 */
+        .anim-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .anim-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .anim-cell {
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 8px 4px;
             text-align: center;
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
         .anim-cell .cls-name { font-weight: 700; font-size: 0.9rem; color: #1e293b; }
         .anim-cell .rank-num { font-size: 0.82rem; color: #64748b; margin-top: 2px; min-height: 1.1em; }
-        .anim-cell.visited { background: #f1f5f9; border-color: #94a3b8; }  /* 已走过 */
-        .anim-cell.active { background: #dbeafe; border-color: var(--primary); transform: scale(1.04); } /* 当前 */
-        .anim-cell.final { background: var(--primary); border-color: var(--primary); transform: scale(1.06); } /* 最终 */
-        .anim-cell.final .cls-name, .anim-cell.final .rank-num { color: #ffffff; }
-        .anim-caption {                      /* 动画底部说明文字 */
+        .anim-cell.visited { background: #f1f5f9; border-color: #94a3b8; }
+        /* 当前正在更新的格子：醒目高亮边框、底色与发光阴影 */
+        .anim-cell.active {
+            background: #93c5fd;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
+            transform: scale(1.06);
+        }
+        .anim-cell.active .cls-name { color: #1e3a8a; }
+        .anim-cell.active .rank-num { color: #1d4ed8; font-weight: 700; }
+        .anim-cell.final {
+            background: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.32);
+            transform: scale(1.07);
+        }
+        .anim-cell.final .cls-name, .anim-cell.final .rank-num { color: #ffffff; font-weight: 700; }
+        .anim-caption {
             font-size: 0.85rem;
             color: #334155;
             background: #ffffff;
@@ -508,7 +495,13 @@
         [data-theme="dark"] .anim-cell { background: #1e293b; border-color: #475569; }
         [data-theme="dark"] .anim-cell .cls-name { color: #f8fafc; }
         [data-theme="dark"] .anim-cell.visited { background: #334155; border-color: #64748b; }
-        [data-theme="dark"] .anim-cell.active { background: #1e3a8a; border-color: var(--primary); }
+        [data-theme="dark"] .anim-cell.active {
+            background: #1d4ed8;
+            border-color: #93c5fd;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+        }
+        [data-theme="dark"] .anim-cell.active .cls-name,
+        [data-theme="dark"] .anim-cell.active .rank-num { color: #ffffff; }
         [data-theme="dark"] .anim-caption { background: #0f172a; border-color: #334155; color: #cbd5e1; }
 
         /* ============================================================
@@ -518,7 +511,7 @@
         th, td { padding: 10px 6px; text-align: left; border-bottom: 1px solid var(--border); }
         th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
         [data-theme="dark"] th { background: #334155; }
-        .del-btn {                           /* 表格里的删除按钮 */
+        .del-btn {
             color: #ef4444;
             background: none;
             border: none;
@@ -531,20 +524,18 @@
            ⑱ 通用小工具类
            ============================================================ */
         .status-bar { font-size: 0.8rem; color: #64748b; margin-top: 8px; text-align: right; }
-        .hidden { display: none !important; } /* 强制隐藏，!important 保证优先级 */
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
 <!-- ============================================================
-     ⑲ 【原创作者 · 顶部固定横幅】（滚动也不消失）
-     由 CSS 的 .author-banner 负责样式：柔和浅色流动渐变
+     ⑲ 【原创作者 · 顶部固定横幅】
      ============================================================ -->
 <div class="author-banner">原创作者：wuliao.12684844@gmail.com</div>
 
 <!-- ============================================================
-     ⑳ 免责声明弹窗（页面加载时立即出现）
-     用户勾选"我已知晓"或等待 10 秒倒计时结束即可关闭
+     ⑳ 免责声明弹窗
      ============================================================ -->
 <div class="modal-overlay" id="disclaimerModal">
     <div class="modal-box">
@@ -564,8 +555,7 @@
 </div>
 
 <!-- ============================================================
-     ㉑ 算法说明弹窗（点击 ℹ️ 图标时弹出）
-     默认带 hidden 类隐藏，由 JS 控制显示/隐藏
+     ㉑ 算法说明弹窗
      ============================================================ -->
 <div class="modal-overlay hidden" id="algoModal">
     <div class="modal-box">
@@ -577,7 +567,7 @@
 </div>
 
 <!-- ============================================================
-     ㉒ 隐藏的管理入口（左上角小圆点，点击打开管理员密码面板）
+     ㉒ 隐藏的管理入口
      ============================================================ -->
 <div class="secret-dot" title="管理入口" onclick="toggleAdminAuth()"></div>
 
@@ -606,17 +596,14 @@
     <div class="card">
         <h2>
             <span>📊 升班结果计算</span>
-            <!-- 深色模式切换按钮 -->
             <button class="btn-outline" id="themeToggle" onclick="toggleDarkMode()">🌙</button>
         </h2>
 
-        <!-- 学生姓名输入 -->
         <div class="form-group">
             <label>学生姓名</label>
             <input type="text" id="stuName" placeholder="请输入名字">
         </div>
 
-        <!-- 原班级下拉选择（required + 隐藏占位项，实现"必选"效果） -->
         <div class="form-group">
             <label>原班级 (Form 2)</label>
             <select id="stuClass" required>
@@ -634,13 +621,11 @@
             </select>
         </div>
 
-        <!-- 年级总排名输入（1-420 的整数） -->
         <div class="form-group">
             <label>年级总排名 (1 - 420 正整数)</label>
             <input type="number" id="stuRank" min="1" max="420" step="1" placeholder="请输入 1 到 420 之间的整数">
         </div>
 
-        <!-- 算法选择：Z 顺序法 / S 蛇形法，每个按钮内嵌 ℹ️ 图标 -->
         <div class="form-group">
             <label>选择分班算法</label>
             <div class="radio-group">
@@ -653,23 +638,19 @@
             </div>
         </div>
 
-        <!-- 提交计算按钮 + 状态提示 -->
         <button class="btn-primary" id="submitBtn" onclick="calculateAndSave()">计算分班结果</button>
         <div class="status-bar" id="submitStatus"></div>
 
-        <!-- 云端同步失败提示框（默认隐藏） -->
         <div class="sync-error-box" id="syncErrorBox">
             <div class="sync-error-title">⚠️ 云端同步失败，暂不显示分班结果与动画</div>
             <div class="sync-error-desc" id="syncErrorDesc">网络或云端服务异常，请重试。</div>
             <button class="btn-retry" type="button" onclick="retryCloudSync()">重试</button>
         </div>
 
-        <!-- 结果展示区（默认隐藏，计算成功后显示） -->
         <div class="result-box" id="resultBox">
             <div id="resultDetail"></div>
             <div class="result-class" id="resultClass"></div>
 
-            <!-- 分班路径动画面板 -->
             <div class="anim-panel" id="animPanel">
                 <div class="anim-header">
                     <span id="animModeLabel">分班路径演示</span>
@@ -678,7 +659,7 @@
                 <div class="anim-controls">
                     <button class="btn-outline" type="button" onclick="stepRound(-1)">上一轮</button>
                     <button class="btn-outline" type="button" onclick="stepRound(1)">下一轮</button>
-                    <button class="btn-outline" type="button" onclick="togglePause()">暂停</button>
+                    <button class="btn-outline" id="pauseBtn" type="button" onclick="togglePause()">⏸ 暂停</button>
                     <button class="btn-outline" type="button" onclick="replayLastAnimation()">重播</button>
                     <div class="speed-group">
                         <span>速度</span>
@@ -693,7 +674,6 @@
                         </select>
                     </div>
                 </div>
-                <!-- 班级格子网格，由 JS 动态生成 -->
                 <div class="anim-grid cols-3" id="animGrid"></div>
                 <div class="anim-caption" id="animCaption"></div>
             </div>
@@ -727,17 +707,6 @@
 </div><!-- /.container -->
 
 <script>
-    /* ============================================================
-       ㉔ 全局常量与状态变量
-       WORKER_URL         : 云端后端地址（Cloudflare Worker）
-       currentAlgo        : 当前选择的算法，'Z' 或 'S'
-       records            : 管理员面板里的记录数组
-       isAdminUnlocked    : 管理员是否已解锁
-       pendingSubmission  : 等待重试的提交数据（同步失败时暂存）
-       adminPassToken     : 已通过验证的管理员密码（用于后续请求）
-       动画相关变量         : 定时器、最后一次播放数据、当前动画计划、
-                          当前步骤索引、暂停标记、速度倍率
-       ============================================================ */
     const WORKER_URL = "https://ranking.wuliao-12684844.workers.dev";
 
     let currentAlgo = 'Z';
@@ -750,10 +719,6 @@
 
     /* ============================================================
        ㉕ 免责声明弹窗逻辑
-       功能：
-         - 勾选"我已知晓"→ 立即关闭弹窗
-         - 10 秒倒计时结束 → 自动关闭弹窗
-       实现：checkout 监听 + setInterval 倒计时
        ============================================================ */
     let countdownTimer = null;
     function initModal() {
@@ -762,12 +727,10 @@
         const timerText = document.getElementById('modalTimer');
         let timeLeft = 10;
 
-        // 勾选后立即关闭
         checkbox.addEventListener('change', (e) => {
             if (e.target.checked) closeModal();
         });
 
-        // 每 1000ms 减 1，归零自动关闭
         countdownTimer = setInterval(() => {
             timeLeft--;
             if (timeLeft > 0) {
@@ -777,7 +740,6 @@
             }
         }, 1000);
 
-        // 关闭弹窗：先淡出，再 display:none
         function closeModal() {
             clearInterval(countdownTimer);
             modal.style.opacity = '0';
@@ -787,8 +749,6 @@
 
     /* ============================================================
        ㉖ 深色 / 浅色主题切换
-       - 读取 localStorage 里上次选择，写回 html[data-theme]
-       - 点击按钮切换并保存，同时更换按钮图标 🌙 / ☀️
        ============================================================ */
     function initTheme() {
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -803,10 +763,7 @@
     }
 
     /* ============================================================
-       ㉗ 页面初始化（DOM 加载完成后执行）
-       1. 初始化免责声明弹窗
-       2. 初始化主题
-       3. 若本地保存过管理员密码，自动尝试静默登录
+       ㉗ 页面初始化
        ============================================================ */
     window.addEventListener('DOMContentLoaded', () => {
         initModal();
@@ -814,14 +771,12 @@
         const savedPass = localStorage.getItem('admin_pass');
         if (savedPass) {
             document.getElementById('adminPass').value = savedPass;
-            unlockAdmin(true); // true = 静默模式，不弹 alert
+            unlockAdmin(true);
         }
     });
 
     /* ============================================================
        ㉘ 通用小工具函数
-       escapeHtml : 转义用户输入，防止 XSS 注入
-       toggleAdminAuth : 显示/隐藏管理员密码面板
        ============================================================ */
     function escapeHtml(text) {
         const div = document.createElement('div');
@@ -834,15 +789,11 @@
 
     /* ============================================================
        ㉙ 算法说明弹窗
-       openAlgoModal(algo, event) :
-         - event.stopPropagation() 阻止冒泡，防止点 ℹ️ 时触发外层选算法
-         - 根据 Z / S 填充不同说明文字
-       closeAlgoModal() : 淡出后隐藏
        ============================================================ */
     let currentDemoAlgo = 'Z';
 
     function openAlgoModal(algo, event) {
-        event.stopPropagation();          // 关键：阻止事件冒泡到 .radio-btn
+        event.stopPropagation();
         currentDemoAlgo = algo;
 
         const title = document.getElementById('algoTitle');
@@ -869,34 +820,25 @@
 
     /* ============================================================
        ㉚ 点"看动画演示"按钮
-       用第 12 名作为演示数据，关闭弹窗后直接播放动画
        ============================================================ */
     function playDemo() {
         closeAlgoModal();
 
-        hideError();                                    // 隐藏错误框
-        document.getElementById('resultBox').style.display = 'block'; // 显示结果区
+        hideError();
+        document.getElementById('resultBox').style.display = 'block';
 
-        // 填充演示用的结果文字
         document.getElementById('resultDetail').innerText =
             `【系统演示】 | 排名 12 (组1 · 算法${currentDemoAlgo})`;
         document.getElementById('resultClass').innerText =
             computeClass(12, currentDemoAlgo).targetClass;
 
-        // 播放第 1~12 名的分班路径动画
         playAnimation(12, currentDemoAlgo, computeClass(12, currentDemoAlgo).targetClass);
 
-        // 平滑滚动到结果区域
         document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     /* ============================================================
        ㉛ 管理员模块
-       unlockAdmin(silent) : 调后端 /api/test 验证密码
-       lockAdmin()         : 清除密码并隐藏面板
-       loadAllRecords()    : 拉取全部提交记录
-       renderTable()       : 把记录渲染成表格
-       deleteRecord()      : 删除单条记录（带二次确认）
        ============================================================ */
     async function unlockAdmin(silent = false) {
         const pass = document.getElementById('adminPass').value.trim();
@@ -908,7 +850,7 @@
             if (!data.success) throw new Error(data.error || '密码错误');
 
             adminPassToken = pass;
-            localStorage.setItem('admin_pass', pass);   // 记住密码，下次自动登录
+            localStorage.setItem('admin_pass', pass);
             isAdminUnlocked = true;
             document.getElementById('adminAuthPanel').classList.add('hidden');
             document.getElementById('adminRecordsPanel').classList.remove('hidden');
@@ -942,13 +884,11 @@
         const tbody = document.getElementById('recordList');
         document.getElementById('recordCount').innerText = records.length;
 
-        // 无记录时显示占位提示
         if (records.length === 0) {
             tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8;">暂无提交记录</td></tr>';
             return;
         }
 
-        // 用 map 拼接每一行；所有用户输入都经过 escapeHtml 转义
         tbody.innerHTML = records.map(r => `
             <tr>
                 <td><strong>${escapeHtml(r.name)}</strong></td>
@@ -968,7 +908,6 @@
         `).join('');
     }
 
-    // 事件委托：给删除按钮绑定点击（因为表格是动态生成的）
     document.getElementById('recordList').addEventListener('click', (e) => {
         if (e.target.classList.contains('delete-action')) {
             deleteRecord(e.target.dataset.id, e.target.dataset.name, e.target.dataset.result);
@@ -984,19 +923,13 @@
                 body: JSON.stringify({ id })
             });
             if (!res.ok) throw new Error('删除失败');
-            records = records.filter(r => String(r.id) !== String(id)); // 本地同步移除
+            records = records.filter(r => String(r.id) !== String(id));
             renderTable();
         } catch (err) { alert('删除失败：' + err.message); }
     }
 
     /* ============================================================
        ㉜ 算法核心
-       selectAlgo(algo) : 切换 Z / S 并更新按钮高亮
-       computeClass(rank, algo) : 根据排名和算法算出目标班级
-         分段规则：
-           1~120   → 3R1 / 3R2 / 3R3     （3 个班，每班 40 人）
-           121~280 → 3R4 / 3R5 / 3R6 / 3R7（4 个班，每班 40 人）
-           281~420 → 3R8 / 3R9 / 3R10    （3 个班，每班 40 人）
        ============================================================ */
     function selectAlgo(algo) {
         currentAlgo = algo;
@@ -1007,7 +940,6 @@
     function computeClass(rank, algo) {
         let group, cols, baseVal;
 
-        // 第一步：判断属于哪个组，并换算成组内序号
         if (rank <= 120) {
             group = '组1'; baseVal = rank;         cols = ['3R1', '3R2', '3R3'];
         } else if (rank <= 280) {
@@ -1016,29 +948,25 @@
             group = '组3'; baseVal = rank - 280;   cols = ['3R8', '3R9', '3R10'];
         }
 
-        const n = cols.length;                     // 该组班级数量
-        const idx = baseVal - 1;                   // 组内从 0 开始的序号
-        const row = Math.floor(idx / n);           // 处于第几轮（从 0 开始）
-        const pos = idx % n;                       // 该轮内第几个位置
+        const n = cols.length;
+        const idx = baseVal - 1;
+        const row = Math.floor(idx / n);
+        const pos = idx % n;
 
-        // 蛇形算法：奇数轮（第 2、4、6 轮）需要反向取班级
         const isReverse = (algo === 'S') && (row % 2 === 1);
 
         return {
-            targetClass: cols[isReverse ? (n - 1 - pos) : pos], // 最终班级
-            group                                       // 所属组别
+            targetClass: cols[isReverse ? (n - 1 - pos) : pos],
+            group
         };
     }
 
     /* ============================================================
        ㉝ 动画计划构建
-       buildAnimationPlan(rank, algo) : 生成从第 1 名走到第 rank 名的
-       每一步数据（每一步落在哪个班、第几轮、方向箭头是什么）
        ============================================================ */
     function buildAnimationPlan(rank, algo) {
         let cols, startRank, offset;
 
-        // 同样按三个组划分，确定该组的班级列、起始名次、需要走的步数
         if (rank <= 120) {
             cols = ['3R1', '3R2', '3R3']; startRank = 1; offset = rank;
         } else if (rank <= 280) {
@@ -1050,22 +978,21 @@
         const n = cols.length;
         const steps = [];
 
-        // 逐名次生成每一步的落点信息
         for (let stepIdx = 0; stepIdx < offset; stepIdx++) {
-            const currentVal = startRank + stepIdx;          // 当前是第几名
-            const k = stepIdx + 1;                           // 组内序号（从 1 开始）
-            const row = Math.floor((k - 1) / n);             // 第几轮
-            const posInRow = (k - 1) % n;                    // 轮内位置
-            const isReverseRow = (algo === 'S') && (row % 2 === 1); // 是否需要反向
+            const currentVal = startRank + stepIdx;
+            const k = stepIdx + 1;
+            const row = Math.floor((k - 1) / n);
+            const posInRow = (k - 1) % n;
+            const isReverseRow = (algo === 'S') && (row % 2 === 1);
             const colIndex = isReverseRow ? (n - 1 - posInRow) : posInRow;
 
             steps.push({
                 stepIdx,
-                currentVal,                                  // 该步的名次
-                colIndex,                                    // 落到第几个格子
-                className: cols[colIndex],                   // 落到的班级名
-                row,                                         // 第几轮
-                dirArrow: algo === 'Z' ? '→' : (isReverseRow ? '←' : '→') // 方向箭头
+                currentVal,
+                colIndex,
+                className: cols[colIndex],
+                row,
+                dirArrow: algo === 'Z' ? '→' : (isReverseRow ? '←' : '→')
             });
         }
 
@@ -1073,16 +1000,20 @@
     }
 
     /* ============================================================
-       ㉞ 动画渲染与播放控制
-       stopAutoTimer()      : 停止自动播放定时器
-       renderStepAt(index)  : 渲染第 index 步的界面状态
-       startAutoTimer()     : 启动自动播放
-       playAnimation()      : 初始化并开始播放整段动画
-       togglePause()        : 暂停 / 继续
-       stepRound(d)         : 上一轮 / 下一轮
-       changeSpeed()        : 切换播放速度
-       replayLastAnimation(): 重播上一次动画
+       ㉞ 动画渲染与播放控制（含暂停/继续图标同步 & 当前格子高亮）
        ============================================================ */
+    function updatePauseBtn() {
+        const btn = document.getElementById('pauseBtn');
+        if (!btn) return;
+        if (isPaused) {
+            btn.textContent = '▶ 继续';
+            btn.classList.add('active-ctrl');
+        } else {
+            btn.textContent = '⏸ 暂停';
+            btn.classList.remove('active-ctrl');
+        }
+    }
+
     function stopAutoTimer() {
         if (animTimer) { clearInterval(animTimer); animTimer = null; }
     }
@@ -1091,11 +1022,10 @@
         if (!currentAnimPlan || !lastAnimPayload) return;
 
         const totalSteps = currentAnimPlan.steps.length;
-        // 索引做上下界保护，防止越界
         currentStepIndex = Math.max(0, Math.min(index, totalSteps - 1));
         const step = currentAnimPlan.steps[currentStepIndex];
 
-        // 1. 先把所有格子重置为初始状态
+        // 1. 重置所有格子状态
         currentAnimPlan.cols.forEach((_, idx) => {
             const cell = document.getElementById(`animCell_${idx}`);
             const label = document.getElementById(`animRank_${idx}`);
@@ -1103,16 +1033,16 @@
             if (label) label.textContent = '-';
         });
 
-        // 2. 把第 0 步到当前步走过的格子全部标记为 visited，并写上名次
+        // 2. 更新截至当前步已走过的格子记录与名次显示
         for (let i = 0; i <= currentStepIndex; i++) {
             const s = currentAnimPlan.steps[i];
             const cell = document.getElementById(`animCell_${s.colIndex}`);
             const label = document.getElementById(`animRank_${s.colIndex}`);
-            if (cell) cell.classList.add('visited');
+            if (cell && i < currentStepIndex) cell.classList.add('visited');
             if (label) label.textContent = `#${s.currentVal}`;
         }
 
-        // 3. 当前这一步的格子高亮：最后一步用 final（主色），否则用 active（浅蓝）
+        // 3. 明确高亮当前正在改动的格子（最后一步用 final，其余步骤用 active）
         const active = document.getElementById(`animCell_${step.colIndex}`);
         if (active) {
             active.classList.remove('visited');
@@ -1123,7 +1053,7 @@
         document.getElementById('animProgressLabel').textContent =
             `第 ${step.row + 1}/${currentAnimPlan.totalRounds} 轮 · 第 ${currentStepIndex + 1}/${totalSteps} 步`;
 
-        // 5. 更新底部说明文字（最后一步显示最终结论）
+        // 5. 更新底部说明文字
         document.getElementById('animCaption').innerHTML =
             (currentStepIndex === totalSteps - 1)
                 ? `排名 <strong>${lastAnimPayload.rank}</strong> 按 <strong>算法 ${lastAnimPayload.algo}</strong> 落在 <strong>${lastAnimPayload.targetClass}</strong>`
@@ -1132,32 +1062,31 @@
 
     function startAutoTimer() {
         stopAutoTimer();
-        // 已暂停 或 已播完 → 不再启动
         if (isPaused || !currentAnimPlan || currentStepIndex >= currentAnimPlan.steps.length - 1) return;
 
-        // 每 420ms 走一步，速度倍率越高间隔越短（最小 60ms）
         animTimer = setInterval(() => {
             renderStepAt(currentStepIndex + 1);
-            if (currentStepIndex >= currentAnimPlan.steps.length - 1) stopAutoTimer();
+            if (currentStepIndex >= currentAnimPlan.steps.length - 1) {
+                stopAutoTimer();
+            }
         }, Math.max(60, Math.round(420 / speedMultiplier)));
     }
 
     function playAnimation(rank, algo, targetClass) {
         stopAutoTimer();
         isPaused = false;
+        updatePauseBtn();
         currentStepIndex = 0;
 
         currentAnimPlan = buildAnimationPlan(rank, algo);
-        lastAnimPayload = { rank, algo, targetClass }; // 记住参数，方便"重播"
+        lastAnimPayload = { rank, algo, targetClass };
 
-        // 根据班级数量设置网格列数（3 列或 4 列）
         document.getElementById('animGrid').className = `anim-grid cols-${currentAnimPlan.cols.length}`;
         document.getElementById('animModeLabel').textContent =
             algo === 'Z'
                 ? `算法 Z（每行 ${currentAnimPlan.cols.length} 班，→ 顺序）`
                 : `算法 S（每行 ${currentAnimPlan.cols.length} 班，→ / ← 蛇形）`;
 
-        // 动态生成班级格子
         document.getElementById('animGrid').innerHTML = currentAnimPlan.cols.map((cls, idx) => `
             <div class="anim-cell" id="animCell_${idx}">
                 <div class="cls-name">${cls}</div>
@@ -1165,34 +1094,39 @@
             </div>
         `).join('');
 
-        renderStepAt(0);   // 先渲染第一步
-        startAutoTimer();  // 再开始自动播放
+        renderStepAt(0);
+        startAutoTimer();
     }
 
     function togglePause() {
         if (!currentAnimPlan) return;
+        // 如果已经播放到最后一步，点继续时自动从头开始播放
+        if (isPaused && currentStepIndex >= currentAnimPlan.steps.length - 1) {
+            replayLastAnimation();
+            return;
+        }
         isPaused = !isPaused;
+        updatePauseBtn();
         if (isPaused) stopAutoTimer(); else startAutoTimer();
     }
 
     function stepRound(d) {
         if (!currentAnimPlan) return;
         stopAutoTimer();
-        isPaused = true; // 手动操作后自动暂停
+        isPaused = true;
+        updatePauseBtn();
 
-        // 计算目标轮次，并限制在 0 ~ 总轮数-1
         const targetRow = Math.max(0, Math.min(
             currentAnimPlan.steps[currentStepIndex].row + d,
             currentAnimPlan.totalRounds - 1
         ));
-        // 找到该轮第一步的索引并渲染
         const foundIdx = currentAnimPlan.steps.findIndex(s => s.row === targetRow);
         if (foundIdx !== -1) renderStepAt(foundIdx);
     }
 
     function changeSpeed() {
         speedMultiplier = parseFloat(document.querySelector('.speed-select').value) || 1;
-        if (!isPaused && animTimer) startAutoTimer(); // 播放中则立即应用新速度
+        if (!isPaused && animTimer) startAutoTimer();
     }
 
     function replayLastAnimation() {
@@ -1203,14 +1137,6 @@
 
     /* ============================================================
        ㉟ 提交与云端同步
-       hideResult()        : 隐藏结果区
-       showError(msg)      : 显示同步失败提示框
-       hideError()         : 隐藏错误提示框
-       syncRecord(sub)     : POST 提交一条记录到云端
-       getCurrentTimeString(): 生成 "YYYY-MM-DD HH:mm:ss" 格式时间
-       getDeviceString()   : 粗判当前设备类型（微信/苹果/安卓/电脑）
-       calculateAndSave()  : 主流程——校验→计算→上传→展示动画
-       retryCloudSync()    : 同步失败后的重试
        ============================================================ */
     function hideResult() {
         stopAutoTimer();
@@ -1253,26 +1179,22 @@
         return '其他设备';
     }
 
-    /* 核心提交函数：先校验，再计算，然后上传云端，成功后才显示结果和动画 */
     async function calculateAndSave() {
         const name = document.getElementById('stuName').value.trim();
         const oldClass = document.getElementById('stuClass').value;
         const rawRank = document.getElementById('stuRank').value.trim();
         const rankNum = Number(rawRank);
 
-        // ---------- 表单校验 ----------
         if (!name) return alert('请输入学生姓名！');
         if (!oldClass) return alert('请选择你的原班级！');
         if (rawRank === '' || !Number.isFinite(rankNum) || !Number.isInteger(rankNum) || rankNum <= 0 || rankNum >= 421) {
             return alert('排名必须是 1-420 的整数！');
         }
 
-        // ---------- 计算结果 ----------
         const { targetClass, group } = computeClass(rankNum, currentAlgo);
 
-        // ---------- 组装提交数据 ----------
         const submission = {
-            id: (crypto.randomUUID ? crypto.randomUUID() : Date.now()), // 唯一 ID
+            id: (crypto.randomUUID ? crypto.randomUUID() : Date.now()),
             name,
             oldClass,
             rank: rankNum,
@@ -1283,17 +1205,17 @@
             device: getDeviceString()
         };
 
-        pendingSubmission = submission; // 暂存，失败时可用于重试
+        pendingSubmission = submission;
         hideResult();
         hideError();
 
         const btn = document.getElementById('submitBtn');
         const status = document.getElementById('submitStatus');
-        btn.disabled = true;                     // 防重复点击
+        btn.disabled = true;
         status.innerText = '正在同步云端...';
 
         try {
-            await syncRecord(submission);        // 先确保写入云端成功
+            await syncRecord(submission);
             status.innerText = '✅ 云端同步成功';
 
             hideError();
@@ -1304,7 +1226,6 @@
 
             playAnimation(submission.rank, submission.algo, submission.targetClass);
 
-            // 清空表单，方便下一个人使用
             document.getElementById('stuName').value = '';
             document.getElementById('stuRank').value = '';
             document.getElementById('stuClass').value = '';
@@ -1313,11 +1234,10 @@
             status.innerText = '⚠️ 云端同步失败';
             showError(err.message);
         } finally {
-            btn.disabled = false;                // 无论成功失败都恢复按钮
+            btn.disabled = false;
         }
     }
 
-    /* 重试云端同步：用暂存的 pendingSubmission 再次提交 */
     async function retryCloudSync() {
         if (!pendingSubmission) return;
 
@@ -1341,7 +1261,6 @@
             document.getElementById('resultClass').innerText = done.targetClass;
             playAnimation(done.rank, done.algo, done.targetClass);
 
-            // 同样清空表单
             document.getElementById('stuName').value = '';
             document.getElementById('stuRank').value = '';
             document.getElementById('stuClass').value = '';
