@@ -1,33 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <!-- ============================================================
-         ① 基础元信息区
-         charset      : 声明文档使用 UTF-8 编码，防止中文乱码
-         viewport     : 让页面在手机端按设备宽度渲染，禁止用户缩放
-         title        : 浏览器标签页标题（这里也带上作者，增强显眼程度）
-         author       : 作者元信息，便于爬虫/工具识别原创作者
-         ============================================================ -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="wuliao.12684844@gmail.com">
     <title>升班分班系统 (Z / S 算法) — 原创作者：wuliao.12684844@gmail.com</title>
-
     <style>
-        /* ============================================================
-           ② 主题色变量定义
-           :root 定义浅色主题的所有颜色变量；
-           [data-theme="dark"] 覆盖为深色主题变量。
-           全站所有颜色都引用 var(--xxx)，所以切换主题只需改
-           <html data-theme="dark"> 一个属性即可全局生效。
-           ============================================================ */
         :root {
-            --primary: #2563eb;        /* 主色（按钮、高亮） */
-            --primary-hover: #1d4ed8;  /* 主色悬停态 */
-            --bg: #e2e8f0;             /* 页面背景色 */
-            --card: #ffffff;           /* 卡片背景色 */
-            --text: #1e293b;           /* 主文字颜色 */
-            --border: #cdb5e1;         /* 边框颜色 */
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #e2e8f0;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cdb5e1;
         }
         [data-theme="dark"] {
             --primary: #3b82f6;
@@ -37,506 +22,207 @@
             --text: #f8fafc;
             --border: #334155;
         }
-
-        /* ============================================================
-           ③ 全局重置与页面基础布局
-           *            : 所有元素统一盒模型 + 统一字体栈
-           body         : 使用 flex 让 .container 水平居中；
-                          padding-top: 78px 是为了给顶部固定的
-                          「原创作者横幅」留出位置，避免遮挡内容。
-           ============================================================ */
-        * {
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body {
-            background: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 78px 16px 16px; /* 上 78px 给固定横幅让位 */
-            display: flex;
-            justify-content: center;
-            position: relative;
-            transition: background 0.3s, color 0.3s;
+            background: var(--bg); color: var(--text); margin: 0;
+            padding: 78px 16px 16px; display: flex; justify-content: center;
+            position: relative; transition: background 0.3s, color 0.3s;
         }
-
-        /* ============================================================
-           ④ 【原创作者 · 顶部固定横幅】—— 代码 2 原版高对比配色
-           ============================================================ */
         .author-banner {
-            position: fixed;                 /* 固定定位，滚动不消失 */
-            top: 0;                          /* 贴住视口顶部 */
-            left: 0;
-            right: 0;                        /* 左右铺满整屏 */
-            z-index: 9990;                   /* 高于普通内容，低于弹窗(9999) */
-            padding: 10px 8px;               /* 上下内边距，让横幅更饱满 */
-            text-align: center;              /* 文字水平居中 */
-            font-size: clamp(13px, 4vw, 20px); /* 字号自适应：最小13px，最大20px */
-            font-weight: 900;                /* 最粗字重 */
-            letter-spacing: 1px;             /* 字间距，提升辨识度 */
-            color: #ffffff;                  /* 纯白文字 */
+            position: fixed; top: 0; left: 0; right: 0; z-index: 9990;
+            padding: 10px 8px; text-align: center; font-size: clamp(13px, 4vw, 20px);
+            font-weight: 900; letter-spacing: 1px; color: #ffffff;
             background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626, #f59e0b, #dc2626);
-            background-size: 200% 100%;      /* 背景宽度 2 倍，便于做流动动画 */
-            animation: authorFlow 4s linear infinite; /* 背景色缓慢流动 */
-            border-bottom: 4px solid #000000;/* 黑色粗描边，形成强烈分割线 */
-            text-shadow: 0 2px 4px rgba(0,0,0,.6); /* 文字阴影，提升对比度 */
-            box-shadow: 0 4px 14px rgba(0,0,0,.35);/* 下方投影，制造悬浮感 */
-            user-select: all;                /* 双击可全选，方便复制邮箱 */
+            background-size: 200% 100%; animation: authorFlow 4s linear infinite;
+            border-bottom: 4px solid #000000; text-shadow: 0 2px 4px rgba(0,0,0,.6);
+            box-shadow: 0 4px 14px rgba(0,0,0,.35); user-select: all;
         }
         @keyframes authorFlow {
-            0%   { background-position: 0% 50%; }
+            0% { background-position: 0% 50%; }
             100% { background-position: 200% 50%; }
         }
-
-        /* ============================================================
-           ⑤ 【原创作者 · 页面内大卡片】—— 代码 2 原版高对比配色
-           ============================================================ */
         .author-card {
-            width: 100%;
-            max-width: 600px;                /* 与主容器同宽 */
-            margin: 8px 0 16px;              /* 下方与主卡片留出间距 */
-            padding: 18px 16px;              /* 内边距，让卡片更厚实 */
-            border-radius: 12px;             /* 圆角，与其它卡片统一 */
-            text-align: center;              /* 文字居中 */
-            background: linear-gradient(135deg, #dc2626, #f97316); /* 红橙渐变 */
-            color: #ffffff;                  /* 白色文字 */
-            border: 4px solid #000000;       /* 黑色粗边框 */
-            box-shadow: 0 8px 20px rgba(220,38,38,.35); /* 红色光晕投影 */
-            font-weight: 900;                /* 最粗字重 */
-            font-size: clamp(14px, 4vw, 20px); /* 自适应字号 */
-            letter-spacing: 1px;             /* 字间距 */
+            width: 100%; max-width: 600px; margin: 8px 0 16px; padding: 18px 16px;
+            border-radius: 12px; text-align: center;
+            background: linear-gradient(135deg, #dc2626, #f97316);
+            color: #ffffff; border: 4px solid #000000;
+            box-shadow: 0 8px 20px rgba(220,38,38,.35);
+            font-weight: 900; font-size: clamp(14px, 4vw, 20px); letter-spacing: 1px;
         }
         .author-card .author-mail {
-            display: block;                  /* 独占一行 */
-            margin-top: 6px;                 /* 与上一行文字拉开距离 */
-            font-size: clamp(15px, 4.6vw, 24px); /* 比标题更大 */
-            word-break: break-all;           /* 超长邮箱在窄屏可断行，不溢出 */
-            text-shadow: 0 2px 6px rgba(0,0,0,.5); /* 文字阴影增强可读性 */
+            display: block; margin-top: 6px; font-size: clamp(15px, 4.6vw, 24px);
+            word-break: break-all; text-shadow: 0 2px 6px rgba(0,0,0,.5);
         }
-
-        /* ============================================================
-           ⑥ 弹窗通用样式（免责声明弹窗 / 算法说明弹窗共用）
-           ============================================================ */
         .modal-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(2px);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.3s ease;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.3s ease;
         }
         .modal-box {
-            background: var(--card);
-            padding: 24px;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            border: 1px solid var(--border);
-            transform: translateY(0);
-            transition: transform 0.3s ease;
+            background: var(--card); padding: 24px; border-radius: 12px;
+            width: 90%; max-width: 400px; text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 1px solid var(--border);
             position: relative;
         }
-        .modal-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #dc2626;
-            margin-bottom: 12px;
-        }
-        .modal-text {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--text);
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        /* ============================================================
-           ⑦ 免责声明弹窗专用：勾选框 + 倒计时文字
-           ============================================================ */
+        .modal-title { font-size: 1.2rem; font-weight: 700; color: #dc2626; margin-bottom: 12px; }
+        .modal-text { font-size: 0.95rem; line-height: 1.6; color: var(--text); margin-bottom: 20px; text-align: left; }
         .modal-checkbox {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--primary);
-            padding: 10px;
-            background: var(--bg);
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            transition: 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            cursor: pointer; font-weight: 600; font-size: 0.95rem; color: var(--primary);
+            padding: 10px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border);
         }
-        .modal-checkbox:hover { border-color: var(--primary); }
         .modal-checkbox input { width: 18px; height: 18px; cursor: pointer; }
-        .modal-timer {
-            margin-top: 12px;
-            font-size: 0.8rem;
-            color: #64748b;
-        }
-
-        /* ============================================================
-           ⑧ 算法说明弹窗专用：右上角关闭按钮 + 内容区
-           ============================================================ */
+        .modal-timer { margin-top: 12px; font-size: 0.8rem; color: #64748b; }
         .close-x {
-            position: absolute;
-            top: 12px; right: 16px;
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            color: #64748b;
-            cursor: pointer;
-            transition: 0.2s;
-            padding: 0;
+            position: absolute; top: 12px; right: 16px; background: none; border: none;
+            font-size: 1.2rem; color: #64748b; cursor: pointer; padding: 0;
         }
         .close-x:hover { color: #dc2626; transform: scale(1.1); }
-        .algo-title {
-            font-size: 1.15rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
+        .algo-title { font-size: 1.15rem; color: var(--primary); font-weight: 700; margin-bottom: 15px; }
         .algo-content {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--text);
-            text-align: left;
-            margin-bottom: 20px;
-            background: var(--bg);
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
+            font-size: 0.95rem; line-height: 1.6; color: var(--text); text-align: left;
+            margin-bottom: 20px; background: var(--bg); padding: 15px; border-radius: 8px; border: 1px solid var(--border);
         }
-
-        /* ============================================================
-           ⑨ 隐藏的管理入口小圆点
-           ============================================================ */
         .secret-dot {
-            position: fixed;
-            top: 82px;
-            left: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #cbd5e1;
-            opacity: 0.45;
-            cursor: pointer;
-            z-index: 9991;
-            transition: 0.2s;
+            position: fixed; top: 82px; left: 6px; width: 12px; height: 12px;
+            border-radius: 50%; background: #cbd5e1; opacity: 0.45; cursor: pointer; z-index: 9991;
         }
         .secret-dot:hover { opacity: 1; background: var(--primary); }
-
-        /* ============================================================
-           ⑩ 主容器与卡片
-           ============================================================ */
         .container { width: 100%; max-width: 600px; margin-top: 8px; }
         .card {
-            background: var(--card);
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            margin-bottom: 16px;
-            border: 1px solid var(--border);
-            transition: background 0.3s, border-color 0.3s;
+            background: var(--card); border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px;
+            border: 1px solid var(--border); transition: background 0.3s, border-color 0.3s;
         }
-        h2 {
-            margin-top: 0;
-            font-size: 1.25rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+        h2 { margin-top: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center; }
         .form-group { margin-bottom: 14px; }
-        label {
-            display: block;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
         input, select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            background: var(--card);
-            color: var(--text);
-            transition: background 0.3s, border-color 0.3s;
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 1rem; outline: none; background: var(--card); color: var(--text);
         }
         input:focus, select:focus { border-color: var(--primary); }
         select:invalid { color: #94a3b8; }
         option { color: var(--text); }
-
-        /* ============================================================
-           ⑪ 算法选择按钮组
-           ============================================================ */
         .radio-group { display: flex; gap: 12px; }
         .radio-btn {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
+            flex: 1; text-align: center; padding: 10px; border: 1px solid var(--border);
+            border-radius: 8px; cursor: pointer; font-weight: 600;
+            display: flex; justify-content: center; align-items: center; gap: 6px;
         }
-        .radio-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        /* ============================================================
-           ⑫ 算法说明的信息图标 ℹ️
-           ============================================================ */
-        .info-icon {
-            cursor: pointer;
-            opacity: 0.7;
-            transition: 0.2s;
-            font-size: 1.1rem;
-        }
+        .radio-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .info-icon { cursor: pointer; opacity: 0.7; font-size: 1.1rem; }
         .info-icon:hover { opacity: 1; transform: scale(1.2); }
-
-        /* ============================================================
-           ⑬ 按钮样式
-           ============================================================ */
         button.btn-primary {
-            width: 100%;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 6px;
+            width: 100%; padding: 12px; background: var(--primary); color: white;
+            border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 6px;
         }
         button.btn-primary:hover { background: var(--primary-hover); }
         button.btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
         button.btn-outline {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 6px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.82rem;
-            color: var(--text);
-            font-weight: 600;
-            transition: background 0.3s, color 0.3s, border-color 0.3s;
+            background: var(--card); border: 1px solid var(--border); padding: 6px 10px;
+            border-radius: 6px; cursor: pointer; font-size: 0.82rem; color: var(--text); font-weight: 600;
         }
         button.btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
         button.btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
         button.btn-outline.active-ctrl { background: var(--primary); color: #ffffff; border-color: var(--primary); }
         #themeToggle {
-            padding: 0;
-            width: 32px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            border-radius: 50%;
+            padding: 0; width: 32px; height: 32px; display: flex;
+            align-items: center; justify-content: center; font-size: 1.1rem; border-radius: 50%;
         }
-
-        /* ============================================================
-           ⑭ 结果显示区
-           ============================================================ */
         .result-box {
-            margin-top: 16px;
-            padding: 16px;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-            transition: background 0.3s, border-color 0.3s;
+            margin-top: 16px; padding: 16px; background: #eff6ff; border: 1px solid #bfdbfe;
+            border-radius: 8px; text-align: center; display: none;
         }
         [data-theme="dark"] .result-box { background: #1e3a8a; border-color: #1e40af; }
         #resultDetail { font-size: 0.9rem; color: #475569; }
         [data-theme="dark"] #resultDetail { color: #cbd5e1; }
-        .result-class {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 4px 0;
-        }
-
-        /* ============================================================
-           ⑮ 云端同步失败提示框
-           ============================================================ */
+        .result-class { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
         .sync-error-box {
-            margin-top: 16px;
-            padding: 16px;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-            color: #991b1b;
+            margin-top: 16px; padding: 16px; background: #fef2f2; border: 1px solid #fecaca;
+            border-radius: 8px; text-align: center; display: none; color: #991b1b;
         }
         [data-theme="dark"] .sync-error-box { background: #451a1a; border-color: #7f1d1d; color: #fca5a5; }
         .sync-error-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
         .sync-error-desc { font-size: 0.85rem; color: #b91c1c; margin-bottom: 12px; }
         [data-theme="dark"] .sync-error-desc { color: #f87171; }
         .btn-retry {
-            background: #dc2626;
-            color: #ffffff;
-            border: none;
-            padding: 9px 18px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
+            background: #dc2626; color: #ffffff; border: none; padding: 9px 18px;
+            border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
         }
         .btn-retry:hover { background: #b91c1c; }
         .btn-retry:disabled { background: #fca5a5; cursor: not-allowed; }
-
-        /* ============================================================
-           ⑯ 分班路径动画面板（增强当前格子高亮辨识度）
-           ============================================================ */
-        .anim-panel {
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px dashed #bfdbfe;
-            text-align: left;
-        }
+        .anim-panel { margin-top: 14px; padding-top: 14px; border-top: 1px dashed #bfdbfe; text-align: left; }
         [data-theme="dark"] .anim-panel { border-top-color: #334155; }
         .anim-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: #334155;
-            margin-bottom: 10px;
-            font-weight: 600;
-            flex-wrap: wrap;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            font-size: 0.85rem; color: #334155; margin-bottom: 10px; font-weight: 600; flex-wrap: wrap;
         }
         [data-theme="dark"] .anim-header { color: #cbd5e1; }
-        .anim-controls {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-        .speed-group {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            margin-left: auto;
-            font-size: 0.8rem;
-            color: #475569;
-        }
+        .anim-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .speed-group { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 0.8rem; color: #475569; }
         [data-theme="dark"] .speed-group { color: #cbd5e1; }
         .speed-select {
-            width: auto;
-            padding: 5px 8px;
-            font-size: 0.82rem;
-            border-radius: 6px;
-            background: var(--card);
-            color: var(--text);
-            border: 1px solid var(--border);
-            transition: background 0.3s, color 0.3s, border-color 0.3s;
+            width: auto; padding: 5px 8px; font-size: 0.82rem; border-radius: 6px;
+            background: var(--card); color: var(--text); border: 1px solid var(--border);
         }
         .anim-grid { display: grid; gap: 8px; margin-bottom: 10px; }
         .anim-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
         .anim-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
         .anim-cell {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 8px 4px;
-            text-align: center;
-            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
+            padding: 8px 4px; text-align: center;
+            transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .anim-cell .cls-name { font-weight: 700; font-size: 0.9rem; color: #1e293b; }
         .anim-cell .rank-num { font-size: 0.82rem; color: #64748b; margin-top: 2px; min-height: 1.1em; }
         .anim-cell.visited { background: #f1f5f9; border-color: #94a3b8; }
-        /* 当前正在更新的格子：醒目高亮边框、底色与发光阴影 */
         .anim-cell.active {
-            background: #93c5fd;
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.28);
-            transform: scale(1.06);
+            background: #bfdbfe; border: 2px solid #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); transform: scale(1.05);
         }
         .anim-cell.active .cls-name { color: #1e3a8a; }
         .anim-cell.active .rank-num { color: #1d4ed8; font-weight: 700; }
         .anim-cell.final {
-            background: var(--primary);
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.32);
-            transform: scale(1.07);
+            background: #2563eb; border: 2px solid #1d4ed8;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35); transform: scale(1.06);
         }
         .anim-cell.final .cls-name, .anim-cell.final .rank-num { color: #ffffff; font-weight: 700; }
         .anim-caption {
-            font-size: 0.85rem;
-            color: #334155;
-            background: #ffffff;
-            padding: 8px 10px;
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
+            font-size: 0.85rem; color: #334155; background: #ffffff;
+            padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0;
         }
-        /* 深色模式下的动画面板配色覆盖 */
         [data-theme="dark"] .anim-cell { background: #1e293b; border-color: #475569; }
         [data-theme="dark"] .anim-cell .cls-name { color: #f8fafc; }
         [data-theme="dark"] .anim-cell.visited { background: #334155; border-color: #64748b; }
+        [data-theme="dark"] .anim-cell.visited .rank-num { color: #cbd5e1; }
         [data-theme="dark"] .anim-cell.active {
-            background: #1d4ed8;
-            border-color: #93c5fd;
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+            background: #0369a1; border: 2px solid #7dd3fc;
+            box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.35); transform: scale(1.05);
         }
         [data-theme="dark"] .anim-cell.active .cls-name,
-        [data-theme="dark"] .anim-cell.active .rank-num { color: #ffffff; }
+        [data-theme="dark"] .anim-cell.active .rank-num { color: #ffffff; font-weight: 700; }
+        [data-theme="dark"] .anim-cell.final {
+            background: #2563eb; border: 2px solid #93c5fd;
+            box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.4); transform: scale(1.06);
+        }
+        [data-theme="dark"] .anim-cell.final .cls-name,
+        [data-theme="dark"] .anim-cell.final .rank-num { color: #ffffff; font-weight: 700; }
         [data-theme="dark"] .anim-caption { background: #0f172a; border-color: #334155; color: #cbd5e1; }
-
-        /* ============================================================
-           ⑰ 管理员记录表格
-           ============================================================ */
         table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 10px; }
         th, td { padding: 10px 6px; text-align: left; border-bottom: 1px solid var(--border); }
         th { background: #f1f5f9; font-weight: 600; white-space: nowrap; }
         [data-theme="dark"] th { background: #334155; }
-        .del-btn {
-            color: #ef4444;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
-
-        /* ============================================================
-           ⑱ 通用小工具类
-           ============================================================ */
+        .del-btn { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
         .status-bar { font-size: 0.8rem; color: #64748b; margin-top: 8px; text-align: right; }
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-<!-- ============================================================
-     ⑲ 【原创作者 · 顶部固定横幅】
-     ============================================================ -->
 <div class="author-banner">原创作者：wuliao.12684844@gmail.com</div>
 
-<!-- ============================================================
-     ⑳ 免责声明弹窗
-     ============================================================ -->
 <div class="modal-overlay" id="disclaimerModal">
     <div class="modal-box">
         <div class="modal-title">⚠️ 系统免责声明</div>
@@ -554,9 +240,6 @@
     </div>
 </div>
 
-<!-- ============================================================
-     ㉑ 算法说明弹窗
-     ============================================================ -->
 <div class="modal-overlay hidden" id="algoModal">
     <div class="modal-box">
         <button class="close-x" onclick="closeAlgoModal()">✕</button>
@@ -566,23 +249,14 @@
     </div>
 </div>
 
-<!-- ============================================================
-     ㉒ 隐藏的管理入口
-     ============================================================ -->
 <div class="secret-dot" title="管理入口" onclick="toggleAdminAuth()"></div>
 
-<!-- ============================================================
-     ㉓ 页面主体容器
-     ============================================================ -->
 <div class="container">
-
-    <!-- ---------- ㉓-1 【原创作者 · 页面内大卡片】 ---------- -->
     <div class="author-card">
         ⭐ 原创作者 ⭐
         <span class="author-mail">wuliao.12684844@gmail.com</span>
     </div>
 
-    <!-- ---------- ㉓-2 管理员验证面板（默认隐藏） ---------- -->
     <div class="card hidden" id="adminAuthPanel">
         <h2><span>🔐 管理员验证</span><button class="btn-outline" onclick="toggleAdminAuth()">关闭</button></h2>
         <div class="form-group">
@@ -592,7 +266,6 @@
         <button class="btn-primary" onclick="unlockAdmin()">解锁并查看全部人记录</button>
     </div>
 
-    <!-- ---------- ㉓-3 主功能卡片：填写信息 + 计算分班 ---------- -->
     <div class="card">
         <h2>
             <span>📊 升班结果计算</span>
@@ -680,7 +353,6 @@
         </div>
     </div>
 
-    <!-- ---------- ㉓-4 管理员记录面板（默认隐藏） ---------- -->
     <div class="card hidden" id="adminRecordsPanel">
         <h2>
             <span>📁 全部提交记录 (<span id="recordCount">0</span>)</span>
@@ -703,8 +375,7 @@
             </table>
         </div>
     </div>
-
-</div><!-- /.container -->
+</div>
 
 <script>
     const WORKER_URL = "https://ranking.wuliao-12684844.workers.dev";
@@ -717,9 +388,6 @@
     let animTimer = null, lastAnimPayload = null, currentAnimPlan = null,
         currentStepIndex = 0, isPaused = false, speedMultiplier = 1;
 
-    /* ============================================================
-       ㉕ 免责声明弹窗逻辑
-       ============================================================ */
     let countdownTimer = null;
     function initModal() {
         const modal = document.getElementById('disclaimerModal');
@@ -747,9 +415,6 @@
         }
     }
 
-    /* ============================================================
-       ㉖ 深色 / 浅色主题切换
-       ============================================================ */
     function initTheme() {
         const savedTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -762,9 +427,6 @@
         document.getElementById('themeToggle').innerText = newTheme === 'dark' ? '☀️' : '🌙';
     }
 
-    /* ============================================================
-       ㉗ 页面初始化
-       ============================================================ */
     window.addEventListener('DOMContentLoaded', () => {
         initModal();
         initTheme();
@@ -775,9 +437,6 @@
         }
     });
 
-    /* ============================================================
-       ㉘ 通用小工具函数
-       ============================================================ */
     function escapeHtml(text) {
         const div = document.createElement('div');
         div.innerText = text;
@@ -787,15 +446,10 @@
         document.getElementById('adminAuthPanel').classList.toggle('hidden');
     }
 
-    /* ============================================================
-       ㉙ 算法说明弹窗
-       ============================================================ */
     let currentDemoAlgo = 'Z';
-
     function openAlgoModal(algo, event) {
         event.stopPropagation();
         currentDemoAlgo = algo;
-
         const title = document.getElementById('algoTitle');
         const text = document.getElementById('algoText');
         const modal = document.getElementById('algoModal');
@@ -807,7 +461,6 @@
             title.innerText = '📖 算法 S (蛇形折返法)';
             text.innerHTML = `按照名次依次分入各班级，但像“蛇”一样来回折返。第一轮从左向右（→），走到底后，第二轮从右向左（←）倒着走，第三轮再从左向右（→）。<br><br><strong>举个例子：</strong><br>1进R1，2进R2，3进R3，4进R3，5进R2，6进R1...`;
         }
-
         modal.classList.remove('hidden');
         modal.style.opacity = '1';
     }
@@ -818,37 +471,25 @@
         setTimeout(() => { modal.classList.add('hidden'); }, 300);
     }
 
-    /* ============================================================
-       ㉚ 点"看动画演示"按钮
-       ============================================================ */
     function playDemo() {
         closeAlgoModal();
-
         hideError();
         document.getElementById('resultBox').style.display = 'block';
-
         document.getElementById('resultDetail').innerText =
             `【系统演示】 | 排名 12 (组1 · 算法${currentDemoAlgo})`;
         document.getElementById('resultClass').innerText =
             computeClass(12, currentDemoAlgo).targetClass;
-
         playAnimation(12, currentDemoAlgo, computeClass(12, currentDemoAlgo).targetClass);
-
         document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    /* ============================================================
-       ㉛ 管理员模块
-       ============================================================ */
     async function unlockAdmin(silent = false) {
         const pass = document.getElementById('adminPass').value.trim();
         if (!pass) { if (!silent) alert('请输入管理员密码！'); return; }
-
         try {
             const res = await fetch(`${WORKER_URL}/api/test?password=${encodeURIComponent(pass)}`);
             const data = await res.json();
             if (!data.success) throw new Error(data.error || '密码错误');
-
             adminPassToken = pass;
             localStorage.setItem('admin_pass', pass);
             isAdminUnlocked = true;
@@ -883,12 +524,10 @@
     function renderTable() {
         const tbody = document.getElementById('recordList');
         document.getElementById('recordCount').innerText = records.length;
-
         if (records.length === 0) {
             tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8;">暂无提交记录</td></tr>';
             return;
         }
-
         tbody.innerHTML = records.map(r => `
             <tr>
                 <td><strong>${escapeHtml(r.name)}</strong></td>
@@ -928,9 +567,6 @@
         } catch (err) { alert('删除失败：' + err.message); }
     }
 
-    /* ============================================================
-       ㉜ 算法核心
-       ============================================================ */
     function selectAlgo(algo) {
         currentAlgo = algo;
         document.getElementById('btnAlgoZ').classList.toggle('active', algo === 'Z');
@@ -939,34 +575,23 @@
 
     function computeClass(rank, algo) {
         let group, cols, baseVal;
-
         if (rank <= 120) {
-            group = '组1'; baseVal = rank;         cols = ['3R1', '3R2', '3R3'];
+            group = '组1'; baseVal = rank; cols = ['3R1', '3R2', '3R3'];
         } else if (rank <= 280) {
-            group = '组2'; baseVal = rank - 120;   cols = ['3R4', '3R5', '3R6', '3R7'];
+            group = '组2'; baseVal = rank - 120; cols = ['3R4', '3R5', '3R6', '3R7'];
         } else {
-            group = '组3'; baseVal = rank - 280;   cols = ['3R8', '3R9', '3R10'];
+            group = '组3'; baseVal = rank - 280; cols = ['3R8', '3R9', '3R10'];
         }
-
         const n = cols.length;
         const idx = baseVal - 1;
         const row = Math.floor(idx / n);
         const pos = idx % n;
-
         const isReverse = (algo === 'S') && (row % 2 === 1);
-
-        return {
-            targetClass: cols[isReverse ? (n - 1 - pos) : pos],
-            group
-        };
+        return { targetClass: cols[isReverse ? (n - 1 - pos) : pos], group };
     }
 
-    /* ============================================================
-       ㉝ 动画计划构建
-       ============================================================ */
     function buildAnimationPlan(rank, algo) {
         let cols, startRank, offset;
-
         if (rank <= 120) {
             cols = ['3R1', '3R2', '3R3']; startRank = 1; offset = rank;
         } else if (rank <= 280) {
@@ -974,10 +599,8 @@
         } else {
             cols = ['3R8', '3R9', '3R10']; startRank = 281; offset = rank - 280;
         }
-
         const n = cols.length;
         const steps = [];
-
         for (let stepIdx = 0; stepIdx < offset; stepIdx++) {
             const currentVal = startRank + stepIdx;
             const k = stepIdx + 1;
@@ -985,7 +608,6 @@
             const posInRow = (k - 1) % n;
             const isReverseRow = (algo === 'S') && (row % 2 === 1);
             const colIndex = isReverseRow ? (n - 1 - posInRow) : posInRow;
-
             steps.push({
                 stepIdx,
                 currentVal,
@@ -995,21 +617,17 @@
                 dirArrow: algo === 'Z' ? '→' : (isReverseRow ? '←' : '→')
             });
         }
-
         return { cols, steps, targetRank: rank, totalRounds: Math.ceil(offset / n) };
     }
 
-    /* ============================================================
-       ㉞ 动画渲染与播放控制（含暂停/继续图标同步 & 当前格子高亮）
-       ============================================================ */
     function updatePauseBtn() {
         const btn = document.getElementById('pauseBtn');
         if (!btn) return;
         if (isPaused) {
-            btn.textContent = '▶ 继续';
+            btn.innerHTML = '▶ 继续';
             btn.classList.add('active-ctrl');
         } else {
-            btn.textContent = '⏸ 暂停';
+            btn.innerHTML = '⏸ 暂停';
             btn.classList.remove('active-ctrl');
         }
     }
@@ -1020,12 +638,10 @@
 
     function renderStepAt(index) {
         if (!currentAnimPlan || !lastAnimPayload) return;
-
         const totalSteps = currentAnimPlan.steps.length;
         currentStepIndex = Math.max(0, Math.min(index, totalSteps - 1));
         const step = currentAnimPlan.steps[currentStepIndex];
 
-        // 1. 重置所有格子状态
         currentAnimPlan.cols.forEach((_, idx) => {
             const cell = document.getElementById(`animCell_${idx}`);
             const label = document.getElementById(`animRank_${idx}`);
@@ -1033,7 +649,6 @@
             if (label) label.textContent = '-';
         });
 
-        // 2. 更新截至当前步已走过的格子记录与名次显示
         for (let i = 0; i <= currentStepIndex; i++) {
             const s = currentAnimPlan.steps[i];
             const cell = document.getElementById(`animCell_${s.colIndex}`);
@@ -1042,18 +657,14 @@
             if (label) label.textContent = `#${s.currentVal}`;
         }
 
-        // 3. 明确高亮当前正在改动的格子（最后一步用 final，其余步骤用 active）
         const active = document.getElementById(`animCell_${step.colIndex}`);
         if (active) {
             active.classList.remove('visited');
             active.classList.add((currentStepIndex === totalSteps - 1) ? 'final' : 'active');
         }
 
-        // 4. 更新进度文字
         document.getElementById('animProgressLabel').textContent =
             `第 ${step.row + 1}/${currentAnimPlan.totalRounds} 轮 · 第 ${currentStepIndex + 1}/${totalSteps} 步`;
-
-        // 5. 更新底部说明文字
         document.getElementById('animCaption').innerHTML =
             (currentStepIndex === totalSteps - 1)
                 ? `排名 <strong>${lastAnimPayload.rank}</strong> 按 <strong>算法 ${lastAnimPayload.algo}</strong> 落在 <strong>${lastAnimPayload.targetClass}</strong>`
@@ -1063,12 +674,9 @@
     function startAutoTimer() {
         stopAutoTimer();
         if (isPaused || !currentAnimPlan || currentStepIndex >= currentAnimPlan.steps.length - 1) return;
-
         animTimer = setInterval(() => {
             renderStepAt(currentStepIndex + 1);
-            if (currentStepIndex >= currentAnimPlan.steps.length - 1) {
-                stopAutoTimer();
-            }
+            if (currentStepIndex >= currentAnimPlan.steps.length - 1) stopAutoTimer();
         }, Math.max(60, Math.round(420 / speedMultiplier)));
     }
 
@@ -1077,7 +685,6 @@
         isPaused = false;
         updatePauseBtn();
         currentStepIndex = 0;
-
         currentAnimPlan = buildAnimationPlan(rank, algo);
         lastAnimPayload = { rank, algo, targetClass };
 
@@ -1100,7 +707,6 @@
 
     function togglePause() {
         if (!currentAnimPlan) return;
-        // 如果已经播放到最后一步，点继续时自动从头开始播放
         if (isPaused && currentStepIndex >= currentAnimPlan.steps.length - 1) {
             replayLastAnimation();
             return;
@@ -1115,7 +721,6 @@
         stopAutoTimer();
         isPaused = true;
         updatePauseBtn();
-
         const targetRow = Math.max(0, Math.min(
             currentAnimPlan.steps[currentStepIndex].row + d,
             currentAnimPlan.totalRounds - 1
@@ -1135,9 +740,6 @@
         }
     }
 
-    /* ============================================================
-       ㉟ 提交与云端同步
-       ============================================================ */
     function hideResult() {
         stopAutoTimer();
         document.getElementById('resultBox').style.display = 'none';
@@ -1192,17 +794,10 @@
         }
 
         const { targetClass, group } = computeClass(rankNum, currentAlgo);
-
         const submission = {
             id: (crypto.randomUUID ? crypto.randomUUID() : Date.now()),
-            name,
-            oldClass,
-            rank: rankNum,
-            algo: currentAlgo,
-            targetClass,
-            group,
-            time: getCurrentTimeString(),
-            device: getDeviceString()
+            name, oldClass, rank: rankNum, algo: currentAlgo,
+            targetClass, group, time: getCurrentTimeString(), device: getDeviceString()
         };
 
         pendingSubmission = submission;
@@ -1217,15 +812,12 @@
         try {
             await syncRecord(submission);
             status.innerText = '✅ 云端同步成功';
-
             hideError();
             document.getElementById('resultBox').style.display = 'block';
             document.getElementById('resultDetail').innerText =
                 `${submission.name} (${submission.oldClass}) | 排名 ${submission.rank} (${submission.group} · 算法${submission.algo})`;
             document.getElementById('resultClass').innerText = submission.targetClass;
-
             playAnimation(submission.rank, submission.algo, submission.targetClass);
-
             document.getElementById('stuName').value = '';
             document.getElementById('stuRank').value = '';
             document.getElementById('stuClass').value = '';
@@ -1240,7 +832,6 @@
 
     async function retryCloudSync() {
         if (!pendingSubmission) return;
-
         const btn = document.getElementById('submitBtn');
         const retryBtn = document.querySelector('.btn-retry');
         retryBtn.disabled = true;
@@ -1249,10 +840,8 @@
 
         try {
             await syncRecord(pendingSubmission);
-
             const done = pendingSubmission;
             pendingSubmission = null;
-
             document.getElementById('submitStatus').innerText = '✅ 云端同步成功';
             hideError();
             document.getElementById('resultBox').style.display = 'block';
@@ -1260,7 +849,6 @@
                 `${done.name} (${done.oldClass}) | 排名 ${done.rank} (${done.group} · 算法${done.algo})`;
             document.getElementById('resultClass').innerText = done.targetClass;
             playAnimation(done.rank, done.algo, done.targetClass);
-
             document.getElementById('stuName').value = '';
             document.getElementById('stuRank').value = '';
             document.getElementById('stuClass').value = '';
