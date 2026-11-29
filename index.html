@@ -61,12 +61,12 @@
         }
 
         /* ============================================================
-           ④ 【原创作者 · 顶部固定横幅】—— 全站最显眼的位置
+           ④ 【原创作者 · 顶部固定横幅】—— 柔和浅色渐变版
            特点：
              - position: fixed 固定在视口顶部，滚动时永远可见
-             - 红金渐变背景 + 背景位移动画，形成流动闪光效果
+             - 浅粉/浅杏/浅金柔和渐变背景 + 背景位移动画
              - 字号用 clamp() 自适应，手机/电脑上都够大
-             - 字重 900 + 黑色描边阴影，白字极其醒目
+             - 深色文字 + 柔和边框，护眼且清晰
              - user-select: all 方便用户一键复制邮箱
            ============================================================ */
         .author-banner {
@@ -78,26 +78,25 @@
             padding: 10px 8px;               /* 上下内边距，让横幅更饱满 */
             text-align: center;              /* 文字水平居中 */
             font-size: clamp(13px, 4vw, 20px); /* 字号自适应：最小13px，最大20px */
-            font-weight: 900;                /* 最粗字重 */
+            font-weight: 800;                /* 粗字重 */
             letter-spacing: 1px;             /* 字间距，提升辨识度 */
-            color: #ffffff;                  /* 纯白文字 */
-            background: linear-gradient(90deg, #dc2626, #f59e0b, #dc2626, #f59e0b, #dc2626);
+            color: #7f1d1d;                  /* 深红棕文字，对比柔和不刺眼 */
+            background: linear-gradient(90deg, #fecaca, #fed7aa, #fef08a, #fed7aa, #fecaca);
             background-size: 200% 100%;      /* 背景宽度 2 倍，便于做流动动画 */
-            animation: authorFlow 4s linear infinite; /* 背景色缓慢流动 */
-            border-bottom: 4px solid #000000;/* 黑色粗描边，形成强烈分割线 */
-            text-shadow: 0 2px 4px rgba(0,0,0,.6); /* 文字阴影，提升对比度 */
-            box-shadow: 0 4px 14px rgba(0,0,0,.35);/* 下方投影，制造悬浮感 */
+            animation: authorFlow 5s linear infinite; /* 背景色缓慢流动 */
+            border-bottom: 2px solid #fca5a5;/* 柔和边框分割线 */
+            box-shadow: 0 3px 10px rgba(15,23,42,.08);/* 轻柔投影 */
             user-select: all;                /* 双击可全选，方便复制邮箱 */
         }
-        /* 关键帧：让渐变色背景横向流动，产生"闪光条"效果 */
+        /* 关键帧：让渐变色背景横向流动 */
         @keyframes authorFlow {
             0%   { background-position: 0% 50%; }
             100% { background-position: 200% 50%; }
         }
 
         /* ============================================================
-           ⑤ 【原创作者 · 页面内大卡片】
-           与顶部横幅形成"双保险"，进入页面第一眼就能看到。
+           ⑤ 【原创作者 · 页面内大卡片】—— 柔和浅色渐变版
+           与顶部横幅形成"双保险"，背景色淡雅不刺眼。
            ============================================================ */
         .author-card {
             width: 100%;
@@ -106,11 +105,11 @@
             padding: 18px 16px;              /* 内边距，让卡片更厚实 */
             border-radius: 12px;             /* 圆角，与其它卡片统一 */
             text-align: center;              /* 文字居中 */
-            background: linear-gradient(135deg, #dc2626, #f97316); /* 红橙渐变 */
-            color: #ffffff;                  /* 白色文字 */
-            border: 4px solid #000000;       /* 黑色粗边框 */
-            box-shadow: 0 8px 20px rgba(220,38,38,.35); /* 红色光晕投影 */
-            font-weight: 900;                /* 最粗字重 */
+            background: linear-gradient(135deg, #fee2e2, #ffedd5); /* 浅红到浅橙柔和渐变 */
+            color: #7c2d12;                  /* 深暖棕文字 */
+            border: 2px solid #fdba74;       /* 柔和暖橙边框 */
+            box-shadow: 0 4px 12px rgba(15,23,42,.06); /* 轻柔阴影 */
+            font-weight: 800;                /* 粗字重 */
             font-size: clamp(14px, 4vw, 20px); /* 自适应字号 */
             letter-spacing: 1px;             /* 字间距 */
         }
@@ -119,8 +118,8 @@
             display: block;                  /* 独占一行 */
             margin-top: 6px;                 /* 与上一行文字拉开距离 */
             font-size: clamp(15px, 4.6vw, 24px); /* 比标题更大 */
+            color: #9a3412;                  /* 稍深的暖棕 */
             word-break: break-all;           /* 超长邮箱在窄屏可断行，不溢出 */
-            text-shadow: 0 2px 6px rgba(0,0,0,.5); /* 文字阴影增强可读性 */
         }
 
         /* ============================================================
@@ -317,7 +316,6 @@
 
         /* ============================================================
            ⑫ 算法说明的信息图标 ℹ️
-           （注意：原代码把这段误写成了 HTML 标签，导致 CSS 崩溃，现已修复）
            ============================================================ */
         .info-icon {
             cursor: pointer;
@@ -539,8 +537,8 @@
 <body>
 
 <!-- ============================================================
-     ⑲ 【原创作者 · 顶部固定横幅】（最显眼的位置，滚动也不消失）
-     由 CSS 的 .author-banner 负责样式：红金流动渐变 + 白字 + 黑描边
+     ⑲ 【原创作者 · 顶部固定横幅】（滚动也不消失）
+     由 CSS 的 .author-banner 负责样式：柔和浅色流动渐变
      ============================================================ -->
 <div class="author-banner">原创作者：wuliao.12684844@gmail.com</div>
 
